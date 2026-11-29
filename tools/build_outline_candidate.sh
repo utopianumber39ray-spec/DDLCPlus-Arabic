@@ -87,6 +87,7 @@ report = {
     "dialogue_name_outline_width": 0.08,
     "interactive_outline_color": "HistoryColor (dark maroon)",
     "interactive_outline_width": 0.0,
+    "settings_text_color": "SettingsColor (dark maroon, visible on light background)",
     "runtime_material_replacement": False,
     "per_instance_material": True,
     "diagnostics_removed": True,

@@ -98,9 +98,10 @@ def main():
     assert "public static bool TryApplyInteractive(TextMeshProUGUI text)" in helper
     assert "ApplyHistory(componentInParent);" in helper
     assert "text.faceColor = Color.white;" in helper
+    assert "SettingsColor" in helper
     assert 'EnableKeyword("OUTLINE_ON")' in helper
-    assert 'SetFloat("_OutlineWidth", 0.18f)' in helper
     assert 'SetFloat("_OutlineWidth", 0.08f)' in helper
+    assert 'SetFloat("_OutlineWidth", 0.0f)' in helper
     assert 'DisableKeyword("OUTLINE_ON")' in helper
     assert 'SetColor("_OutlineColor", OutlineColor)' in helper
     assert "textInfo.characterInfo[j].character" in helper

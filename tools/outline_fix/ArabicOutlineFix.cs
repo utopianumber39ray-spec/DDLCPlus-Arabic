@@ -7,6 +7,9 @@ public static class ArabicOutlineFix
 {
     private static readonly Color OutlineColor = new Color(1f, 0.55f, 0.72f, 1f);
     private static readonly Color HistoryColor = new Color(0.28f, 0.10f, 0.20f, 1f);
+    // Settings labels sit on a light pink/white background — white text is invisible.
+    // Match the dark pink used by the rest of the interface (#E83E8C).
+    private static readonly Color SettingsColor = new Color(232f / 255f, 62f / 255f, 140f / 255f, 1f);
     private const float OutlineWidth = 0.18f;
     private static TextMeshProUGUI dialogueNameText;
     private static float dialogueNameBaseline;
@@ -199,20 +202,15 @@ public static class ArabicOutlineFix
         return true;
     }
 
-    private static void Configure(TextMeshProUGUI text, bool white)
+    private static void Configure(TextMeshProUGUI text, bool settings)
     {
-        if (white)
-        {
-            text.color = Color.white;
-            text.faceColor = Color.white;
-        }
-        // Interactive (non-settings) texts use dark outline with zero width
-        // to avoid distorted pink edges on the poem notebook.
-        // Settings texts keep the pink outline for visual consistency.
-        Color outlineColor = white ? OutlineColor : HistoryColor;
-        float outlineWidth = white ? OutlineWidth : 0.0f;
-        text.outlineColor = outlineColor;
-        text.outlineWidth = outlineWidth;
+        // Both settings labels and interactive text use a dark face color:
+        // settings sit on a light pink/white background where white text is
+        // effectively invisible; interactive text avoids the washed-out pink.
+        text.color = SettingsColor;
+        text.faceColor = SettingsColor;
+        text.outlineColor = OutlineColor;
+        text.outlineWidth = 0.0f;
         // Per-instance material — avoid corrupting the shared material that
         // dialogue and other UI elements also reference.
         Material material = text.fontMaterial;
@@ -220,18 +218,11 @@ public static class ArabicOutlineFix
         {
             return;
         }
-        if (outlineWidth > 0f)
-        {
-            material.EnableKeyword("OUTLINE_ON");
-        }
-        else
-        {
-            material.DisableKeyword("OUTLINE_ON");
-        }
-        material.SetFloat("_OutlineWidth", outlineWidth);
+        material.DisableKeyword("OUTLINE_ON");
+        material.SetFloat("_OutlineWidth", 0.0f);
         material.SetFloat("_OutlineSoftness", 0.0f);
-        material.SetColor("_OutlineColor", outlineColor);
-        material.SetColor("_FaceColor", white ? Color.white : HistoryColor);
+        material.SetColor("_OutlineColor", OutlineColor);
+        material.SetColor("_FaceColor", SettingsColor);
         text.SetMaterialDirty();
     }
 
