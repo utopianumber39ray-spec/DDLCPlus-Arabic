@@ -98,6 +98,25 @@ def encode_translation(original, logical, record_id):
     return "\n".join(output)
 
 
+def repair_poetry_word_shaping(arabic):
+    """Re-encode notebook words from logical Arabic with consistent joining."""
+    groups = [group for group in arabic["linesdict"] if group["label"] == "poetrywords"]
+    if len(groups) != 1 or len(groups[0]["values"]) != 228:
+        raise ValueError("Expected one 228-word poetrywords group")
+    changed = 0
+    for index, raw in enumerate(groups[0]["values"]):
+        logical = decode_body(raw)
+        if not any("\u0600" <= char <= "\u06ff" for char in logical):
+            continue
+        encoded = encode_body(logical)
+        if decode_body(encoded) != logical:
+            raise ValueError(f"Poetry word encoding differs at {index}")
+        if encoded != raw:
+            groups[0]["values"][index] = encoded
+            changed += 1
+    return changed
+
+
 def main():
     records, original = load_records()
     env, obj, arabic = language_data(SOURCE)
@@ -132,6 +151,8 @@ def main():
     group["values"][CSV_INDEX] = expected_csv
     csv_id = next(i for i, row in enumerate(records) if row["label"] == "persistent" and row["index"] == CSV_INDEX)
     expected_values[csv_id] = expected_csv
+    poetry_word_shaping_repairs = repair_poetry_word_shaping(arabic)
+    expected_values = [value for group in arabic["linesdict"] for value in group["values"]]
     obj.save_typetree(arabic)
     OUTPUT.mkdir(exist_ok=True)
     bundle_path = OUTPUT / "langar.cy.bundle"
@@ -155,6 +176,7 @@ def main():
         "changed_translations": changed,
         "poetry_csv_reordered_rows": 228,
         "poetry_csv_special_row_preserved": "9:15,1,3,0",
+        "poetry_word_shaping_repairs": poetry_word_shaping_repairs,
         "source_sha256": sha256(SOURCE),
         "bundle_sha256": sha256(bundle_path),
         "runtime_sha256": sha256(runtime_path),
