@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "utopianumber39ray-spec/DDLCPlus-Arabic"
-VERSION = "v1.5.0"
+VERSION = "v1.5.1"
 ARCHIVE_NAME = f"DDLCPlus-Arabic-Full-{VERSION}.zip"
 
 

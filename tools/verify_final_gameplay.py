@@ -78,8 +78,14 @@ def input_controls(game, evidence):
     immediate = helper.index("TryShowDialogueImmediately")
     immediate_end = helper.index("end of method ArabicOutlineFix::TryShowDialogueImmediately")
     body = helper[immediate:immediate_end]
-    if body.index("SetTextImmediate") > body.rindex("m_CanProceed"):
-        raise ValueError("Dialogue is not marked proceedable after immediate rendering")
+    # A newly displayed Arabic line must not become proceedable until the next
+    # typewriter Update. Otherwise the same mouse-up can dismiss two lines.
+    last_guard = body.rindex('ldstr "m_CanProceed"')
+    if last_guard < body.index('ldstr "SetTextImmediate"'):
+        raise ValueError("Immediate Arabic dialogue does not defer CanProceed")
+    guard_tail = body[last_guard:body.index('ldstr "m_Waiting"', last_guard)]
+    if "ldc.i4.0" not in guard_tail or "ldc.i4.1" in guard_tail:
+        raise ValueError("Immediate Arabic dialogue enables same-frame double advance")
     screenshots = [
         "17-dialogue-idle.png",
         "18-dialogue-one-click.png",
@@ -91,6 +97,10 @@ def input_controls(game, evidence):
         "26-skip-on.png",
         "27-skip-off.png",
         "32-auto-key.png",
+        "single-click-1.png",
+        "single-click-2.png",
+        "single-click-3.png",
+        "single-click-3-wait.png",
     ]
     for name in screenshots:
         require_png(evidence / name)
@@ -100,7 +110,9 @@ def input_controls(game, evidence):
         "case": "input-controls",
         "defaults_off": True,
         "manual_dialogue_evidence": screenshots[:2],
-        "toggle_evidence": screenshots[2:],
+        "toggle_evidence": screenshots[2:-4],
+        "single_click_evidence": screenshots[-4:],
+        "same_frame_double_advance_blocked": True,
         "ddlc_sha256": sha256(managed / "DDLC.dll"),
         "helper_sha256": sha256(managed / "ArabicOutlineFix.dll"),
     }

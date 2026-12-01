@@ -3,8 +3,8 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 WORKSPACE=$(CDPATH= cd -- "$ROOT/.." && pwd)
 GAME=${GAME_DIR:-"$WORKSPACE/game-test/game"}
-BASELINE=${BASELINE_ZIP:-"$WORKSPACE/game-test/DDLCPlus-Arabic-Full-v1.4.2.zip"}
-VERSION=${VERSION:-v1.5.0}
+BASELINE=${BASELINE_ZIP:-"$ROOT/.work/final/DDLCPlus-Arabic-Full-v1.5.0.zip"}
+VERSION=${VERSION:-v1.5.1}
 ARCHIVE="$ROOT/.work/final/DDLCPlus-Arabic-Full-$VERSION.zip"
 MANAGED="$GAME/Doki Doki Literature Club Plus_Data/Managed"
 

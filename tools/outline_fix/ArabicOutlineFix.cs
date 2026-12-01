@@ -115,10 +115,10 @@ public static class ArabicOutlineFix
         SetPrivateField(target, "m_Waiting", false);
         SetPrivateField(target, "lineComplete", false);
         type.GetMethod("SetTextImmediate").Invoke(target, new[] { wrapped });
-        // The Arabic line is already fully visible, so mark it proceedable just
-        // as TextTypewriterEffect.Update would on the next frame. Input is still
-        // required unless the player explicitly enables auto-forward or skip.
-        SetPrivateField(target, "m_CanProceed", true);
+        // SetTextImmediate marks lineComplete. Let Update promote that to
+        // CanProceed on the next frame; setting CanProceed here lets the same
+        // mouse-up event dismiss both the old line and this new Arabic line.
+        SetPrivateField(target, "m_CanProceed", false);
         SetPrivateField(target, "m_Waiting", false);
         return true;
     }

@@ -22,10 +22,10 @@ Scope: reproduce and fix automatic skip and selected-word corruption, exercise g
   EXPECT: SCENE_SWEEP_VERIFIED
   EVIDENCE: automatic-evidence=v1; definition-sha256=3194e13875e7db0efa2a33362ba92a88523ac0fcd8e259fb5248a935132e2d5a; exit=0; EXPECT=matched; output-sha256=180a12fc56e7c2be86c33c6776172691a772d6c7900ea14665fdd864f63723dd; output-bytes=48; shell=/bin/sh; cwd=/home/ai/.t3/scratch/2026-11-27-github-ddlc-f20f8271/DDLCPlus-Arabic; path=a18cb5468520/15 entries
 
-- [ ] G5: the candidate passes managed/static regression checks and the full ZIP passes integrity and content checks
+- [x] G5: the candidate passes managed/static regression checks and the full ZIP passes integrity and content checks
   CHECK: bash tools/verify_final_candidate.sh
   EXPECT: FINAL_CANDIDATE_VERIFIED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=5810cd5ac57476b0122536a5ec7cc511cdedabd9cc068b9bcb48b80f1595bf30; exit=0; EXPECT=matched; output-sha256=5bd442edbbfd3a2e7675c941e9108c02ca03993eeddf72cd4970cd4bd89e8316; output-bytes=2018; shell=/bin/sh; cwd=/home/ai/.t3/scratch/2026-11-27-github-ddlc-f20f8271/DDLCPlus-Arabic; path=a18cb5468520/15 entries
 
 - [ ] G6: source is pushed and the verified replacement release is the only current full release
   CHECK: python3 tools/verify_final_release.py
