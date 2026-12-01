@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "utopianumber39ray-spec/DDLCPlus-Arabic"
 VERSION = "v1.5.1"
 ARCHIVE_NAME = f"DDLCPlus-Arabic-Full-{VERSION}.zip"
+PATCH_NAME = f"DDLCPlus-Arabic-Patch-v1.5.0-to-{VERSION}.zip"
+ARTIFACTS = (ARCHIVE_NAME, PATCH_NAME)
 
 
 def gh(*args):
@@ -32,20 +34,21 @@ def main():
     release = json.loads(gh(
         "api", f"repos/{REPO}/releases/tags/{VERSION}"
     ))
-    assets = [asset for asset in release["assets"] if asset["name"] == ARCHIVE_NAME]
-    checksums = [asset for asset in release["assets"] if asset["name"] == ARCHIVE_NAME + ".sha256"]
-    if len(assets) != 1 or len(checksums) != 1 or len(release["assets"]) != 2:
-        raise ValueError("Release must contain exactly the full ZIP and its checksum")
-    archive = ROOT / ".work/final" / ARCHIVE_NAME
-    digest = sha256(archive)
-    asset = assets[0]
-    if asset["size"] != archive.stat().st_size:
-        raise ValueError("Published archive size differs")
-    if asset.get("digest") and asset["digest"] != "sha256:" + digest:
-        raise ValueError("Published archive digest differs")
-    checksum = (ROOT / (ARCHIVE_NAME + ".sha256")).read_text(encoding="utf-8").split()[0]
-    if checksum != digest:
-        raise ValueError("Tracked checksum differs from final archive")
+    expected_assets = {name for artifact in ARTIFACTS for name in (artifact, artifact + ".sha256")}
+    published_assets = {asset["name"]: asset for asset in release["assets"]}
+    if published_assets.keys() != expected_assets:
+        raise ValueError(f"Release assets differ: {sorted(published_assets)}")
+    for artifact in ARTIFACTS:
+        archive = ROOT / ".work/final" / artifact
+        digest = sha256(archive)
+        asset = published_assets[artifact]
+        if asset["size"] != archive.stat().st_size:
+            raise ValueError(f"Published archive size differs: {artifact}")
+        if asset.get("digest") and asset["digest"] != "sha256:" + digest:
+            raise ValueError(f"Published archive digest differs: {artifact}")
+        checksum = (ROOT / (artifact + ".sha256")).read_text(encoding="utf-8").split()[0]
+        if checksum != digest:
+            raise ValueError(f"Tracked checksum differs from final archive: {artifact}")
     local_head = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True
     ).stdout.strip()

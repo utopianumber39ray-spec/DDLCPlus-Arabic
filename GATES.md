@@ -31,3 +31,8 @@ Scope: reproduce and fix automatic skip and selected-word corruption, exercise g
   CHECK: python3 tools/verify_final_release.py
   EXPECT: FINAL_RELEASE_VERIFIED
   EVIDENCE: automatic-evidence=v1; definition-sha256=48a3b22e8ead95bd49eb06153bfad7ca9851dcf667535a530cadf7812ffb2e5f; exit=0; EXPECT=matched; output-sha256=55bf9e2419ef705558629345dc5df6cb131d82e5a3da90e2b780295c8be34b4f; output-bytes=23; shell=/bin/sh; cwd=/home/ai/.t3/scratch/2026-11-27-github-ddlc-f20f8271/DDLCPlus-Arabic; path=a18cb5468520/15 entries
+
+- [x] G7: the v1.5.0-to-v1.5.1 patch contains only the changed dialogue helper and produces the tested v1.5.1 payload
+  CHECK: python3 tools/verify_incremental_patch.py
+  EXPECT: INCREMENTAL_PATCH_VERIFIED
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c87421751174f09b9cbaa43f7d9e38d405728aaa8c8d3bf8feb862e1a332419e; exit=0; EXPECT=matched; output-sha256=be9adf656b0a15eb3611b01b14809672f62b583031a286174cd04ad2fdf22506; output-bytes=97; shell=/bin/sh; cwd=/home/ai/.t3/scratch/2026-11-27-github-ddlc-f20f8271/DDLCPlus-Arabic; path=a18cb5468520/15 entries
