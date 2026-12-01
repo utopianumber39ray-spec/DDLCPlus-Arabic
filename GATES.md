@@ -27,7 +27,7 @@ Scope: reproduce and fix automatic skip and selected-word corruption, exercise g
   EXPECT: FINAL_CANDIDATE_VERIFIED
   EVIDENCE: automatic-evidence=v1; definition-sha256=5810cd5ac57476b0122536a5ec7cc511cdedabd9cc068b9bcb48b80f1595bf30; exit=0; EXPECT=matched; output-sha256=5bd442edbbfd3a2e7675c941e9108c02ca03993eeddf72cd4970cd4bd89e8316; output-bytes=2018; shell=/bin/sh; cwd=/home/ai/.t3/scratch/2026-11-27-github-ddlc-f20f8271/DDLCPlus-Arabic; path=a18cb5468520/15 entries
 
-- [ ] G6: source is pushed and the verified replacement release is the only current full release
+- [x] G6: source is pushed and the verified replacement release is the only current full release
   CHECK: python3 tools/verify_final_release.py
   EXPECT: FINAL_RELEASE_VERIFIED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=48a3b22e8ead95bd49eb06153bfad7ca9851dcf667535a530cadf7812ffb2e5f; exit=0; EXPECT=matched; output-sha256=55bf9e2419ef705558629345dc5df6cb131d82e5a3da90e2b780295c8be34b4f; output-bytes=23; shell=/bin/sh; cwd=/home/ai/.t3/scratch/2026-11-27-github-ddlc-f20f8271/DDLCPlus-Arabic; path=a18cb5468520/15 entries
