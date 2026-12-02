@@ -69,9 +69,16 @@ def main():
             raise ValueError("Patch payload is not the tested v1.5.1 helper")
         installer = patch.read("install.ps1").decode("utf-8")
         restorer = patch.read("restore.ps1").decode("utf-8")
-        for expected in (OLD_SHA256.upper(), NEW_SHA256.upper(), "Copy-Item", "Get-FileHash"):
+        for expected in (
+            OLD_SHA256.upper(), NEW_SHA256.upper(), "Copy-Item", "Get-FileHash",
+            "[System.IO.DriveInfo]::GetDrives()", "$maxSearchDepth = 6",
+            "[System.Diagnostics.Stopwatch]::StartNew()", "TotalSeconds -ge 60",
+        ):
             if expected not in installer:
                 raise ValueError(f"Installer safeguard missing: {expected}")
+        for forbidden in ("HKCU:", "libraryfolders.vdf", "steamapps"):
+            if forbidden.lower() in installer.lower():
+                raise ValueError(f"Installer must not depend on Steam: {forbidden}")
         if OLD_SHA256.upper() not in restorer or "Copy-Item" not in restorer:
             raise ValueError("Restore safeguard missing")
 
