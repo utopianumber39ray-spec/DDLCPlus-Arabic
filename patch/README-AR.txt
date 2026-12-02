@@ -15,7 +15,7 @@ Doki Doki Literature Club Plus_Data\Managed\ArabicOutlineFix.dll
 2. فك ضغط هذا الملف في أي مجلد وشغّل install.bat بنقرتين.
 3. يبحث المثبّت عن Doki Doki Literature Club Plus.exe في مجلد الباتش، ثم مجلدات المستخدم والأقراص الثابتة بعمق محدود ولمدة 60 ثانية كحد أقصى، مع تجاوز مجلدات النظام.
 4. لا يعتمد على مسار Steam، ولا يعدّل أي ملف قبل العثور على اللعبة والتحقق من بصمة ملف v1.5.0.
-5. إذا لم يجده، ضع الباتش بجانب Doki Doki Literature Club Plus.exe وشغّله مرة أخرى.
+5. إذا لم يجده، يطلب منك لصق مسار المجلد الذي يحتوي Doki Doki Literature Club Plus.exe ثم يتحقق منه.
 
 يحتفظ المثبّت بالملف السابق هنا:
 _DDLCPlus_Arabic_Backup\v1.5.0-to-v1.5.1\ArabicOutlineFix.dll

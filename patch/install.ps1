@@ -75,8 +75,15 @@ try {
   Write-Host 'Searching user folders and fixed drives for the game...'
   $game = Find-Game
   if (-not $game) {
-    throw 'The game was not found. Put the patch beside Doki Doki Literature Club Plus.exe and run it again.'
+    $answer = Read-Host 'Game not found automatically. Paste the folder path containing Doki Doki Literature Club Plus.exe'
+    if (-not [string]::IsNullOrWhiteSpace($answer)) {
+      $candidate = $answer.Trim().Trim('"')
+      if (Test-Path -LiteralPath (Join-Path $candidate $exeName) -PathType Leaf) {
+        $game = $candidate
+      }
+    }
   }
+  if (-not $game) { throw 'The pasted path does not contain Doki Doki Literature Club Plus.exe.' }
   Write-Host ('Game folder: ' + $game)
   Set-Content -LiteralPath (Join-Path $patchRoot 'install-location.txt') -Value $game -Encoding UTF8
   $destination = Join-Path $game $relative

@@ -73,6 +73,7 @@ def main():
             OLD_SHA256.upper(), NEW_SHA256.upper(), "Copy-Item", "Get-FileHash",
             "[System.IO.DriveInfo]::GetDrives()", "$maxSearchDepth = 6",
             "[System.Diagnostics.Stopwatch]::StartNew()", "TotalSeconds -ge 60",
+            "Read-Host 'Game not found automatically.", "$answer.Trim().Trim",
         ):
             if expected not in installer:
                 raise ValueError(f"Installer safeguard missing: {expected}")
